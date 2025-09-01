@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle - Barbearia Estilo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="admin-header">
+  <div class="container header-content">
+    <div class="header-title">
+      <h1>Painel Administrativo 💈</h1>
+      </div>
+    <div class="header-actions">
+      <button id="btn-new-appointment" class="btn btn--primary">Novo Agendamento</button>
+      <button id="btn-logout" class="btn btn--ghost">Sair</button>
+    </div>
+  </div>
+  
+  <nav class="admin-nav container">
+  <a href="admin.html" class="nav-link">Agenda</a>
+  <a href="servicos.html" class="nav-link">Serviços</a>
+  <a href="horarios.html" class="nav-link">Horários</a>
+</nav>
+</header>
+
+<main class="container">
+  <section id="summary-dashboard" class="summary-dashboard">
+    <div class="summary-card">
+      <h2 class="summary-title">Total de Agendamentos</h2>
+      <p id="total-appointments" class="summary-value">0</p>
+    </div>
+    <div class="summary-card">
+      <h2 class="summary-title">Faturamento Previsto</h2>
+      <p id="predicted-revenue" class="summary-value">R$ 0,00</p>
+    </div>
+    <div class="summary-card">
+      <h2 class="summary-title">Faturamento Realizado</h2>
+      <p id="completed-revenue" class="summary-value">R$ 0,00</p>
+    </div>
+  </section>
+  <section class="filters-container">
+    </section>
+
+    <main class="container">
+        <section class="filters-container">
+            <div class="filter-group">
+                <label for="date-filter">Ver agendamentos para o dia:</label>
+                <input type="date" id="date-filter">
+            </div>
+            
+            <div class="filter-group">
+                <label for="barber-filter">Filtrar por profissional:</label>
+                <select id="barber-filter">
+                    <option value="todos">Todos os Profissionais</option>
+                    <option value="Jonas">Jonas</option>
+                    <option value="Diego">Diego</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="appointments-list">
+            <p class="loading-message">Carregando agendamentos...</p>
+        </section>
+     </main> 
+
+     <div id="add-appointment-modal" class="modal">
+  <div class="modal-content">
+    <span id="close-add-modal" class="modal-close">×</span>
+    <h2>Novo Agendamento</h2>
+    
+    <form id="add-appointment-form" class="new-appointment-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <input type="text" id="client-name" class="form-input" placeholder=" " required>
+          <label for="client-name" class="form-label">Nome do Cliente</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="client-phone" class="form-input" placeholder=" " required>
+          <label for="client-phone" class="form-label">Telefone do Cliente</label>
+        </div>
+        <div class="form-group">
+          <select id="service-select" class="form-input" required>
+            <option value="" disabled selected>Escolha um serviço</option>
+            <option value="Corte Masculino" data-price="30">Corte Masculino - R$ 30</option>
+            <option value="Barba" data-price="20">Barba - R$ 20</option>
+            <option value="Corte + Barba" data-price="45">Corte + Barba - R$ 45</option>
+            <option value="Sobrancelha" data-price="10">Sobrancelha - R$ 10</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select id="barber-select" class="form-input" required>
+            <option value="" disabled selected>Escolha um barbeiro</option>
+            <option value="Jonas">Jonas</option>
+            <option value="Diego">Diego</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="date" id="appointment-date" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <input type="time" id="appointment-time" class="form-input" required>
+        </div>
+      </div>
+      
+      <p id="add-error-message" class="error-message"></p>
+
+      <button type="submit" id="btn-save-appointment" class="btn btn--primary">
+        <span class="btn-text">Salvar Agendamento</span>
+        <div class="spinner"></div>
+      </button>
+    </form>
+  </div>
+</div>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="js/admin.js" defer></script>
+</body>
+</html>

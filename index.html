@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <title>Barbearia - Agende seu Corte</title>
+  
+  <meta name="description" content="Barbearia Estilo em João Pessoa. Especializada em cortes de cabelo, barba e sobrancelha. Agende seu horário online de forma rápida e fácil.">
+  
+  <meta name="theme-color" content="#0f0f0f" />
+  
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Barbearia DuoTech",
+    "image": "url-da-sua-melhor-foto.jpg",
+    "telephone": "+5583912345678",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Principal, 123",
+      "addressLocality": "João Pessoa",
+      "addressRegion": "PB",
+      "postalCode": "58000-000",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [ "Tuesday", "Wednesday", "Thursday", "Friday" ],
+        "opens": "09:00",
+        "closes": "19:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "20:00"
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content container">
+      <h1 class="hero__title">Barbearia</h1>
+      <p class="hero__subtitle">Seu corte, sua marca.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#servicos">Agendar Horário</a>
+        <a class="btn btn--ghost" href="#localizacao">Ver Localização</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="servicos" class="section">
+      <h2 class="section__title">Nossos Serviços</h2>
+      <div class="cards">
+        
+        <div class="card">
+          <img src="https://i.pinimg.com/736x/a9/cf/bd/a9cfbd241ff7f10d7e5fc82e6002380b.jpg" alt="Homem recebendo um corte de cabelo moderno na tesoura" class="card__image">
+          <div class="card__content">
+            <h3 class="card__title">Corte Masculino</h3>
+            <p class="card__desc">Corte clássico ou moderno, utilizando tesoura e máquina para um acabamento perfeito.</p>
+            <p class="card__price">R$ 30</p>
+            <button class="btn btn--primary btn--small" onclick="abrirModalAgendamento('Corte Masculino', 30)">Agendar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.pexels.com/photos/3998414/pexels-photo-3998414.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Barbeiro profissional aparando e modelando uma barba com navalha" class="card__image">
+          <div class="card__content">
+            <h3 class="card__title">Barba</h3>
+            <p class="card__desc">Modelagem e acabamento profissional da barba com toalha quente e navalha.</p>
+            <p class="card__price">R$ 20</p>
+            <button class="btn btn--primary btn--small" onclick="abrirModalAgendamento('Barba', 20)">Agendar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://i.pinimg.com/1200x/b3/16/46/b316463896dc58ea897530495e6d5084.jpg" alt="Cliente satisfeito com cabelo e barba recém-feitos" class="card__image">
+          <div class="card__content">
+            <h3 class="card__title">Corte + Barba</h3>
+            <p class="card__desc">O pacote completo para um visual impecável, combinando o corte de cabelo com a barba.</p>
+            <p class="card__price">R$ 45</p>
+            <button class="btn btn--primary btn--small" onclick="abrirModalAgendamento('Corte + Barba', 45)">Agendar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://a-static.mlcdn.com.br/800x560/navalha-de-barbear-profissional-lamina-navalhete-acabamento-sobrancelha-barba-barbeiro-aco-inox-sq/rytweb2/navalha-20laminas/58f2a2cd87618e1d09f8dbef2389d4ed.jpeg" alt="Detalhe do design de uma sobrancelha masculina" class="card__image">
+          <div class="card__content">
+            <h3 class="card__title">Sobrancelha</h3>
+            <p class="card__desc">Design e limpeza da sobrancelha na pinça ou na cera, realçando o seu olhar.</p>
+            <p class="card__price">R$ 10</p>
+            <button class="btn btn--primary btn--small" onclick="abrirModalAgendamento('Sobrancelha', 10)">Agendar</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="consultar" class="section">
+  <h2 class="section__title">Consultar ou Cancelar Agendamento</h2>
+  <form id="consult-form" class="consult-form">
+    <p>Digite o código do agendamento e seu telefone para ver os detalhes.</p>
+    <div class="form-group">
+      <input type="text" id="consult-booking-id" class="form-input" placeholder=" " required>
+      <label for="consult-booking-id" class="form-label">Código do Agendamento</label>
+    </div>
+    <div class="form-group">
+      <input type="tel" id="consult-phone" class="form-input" placeholder=" " required>
+      <label for="consult-phone" class="form-label">Seu Telefone</label>
+    </div>
+    <button type="submit" class="btn btn--primary">
+      <span class="btn-text">Buscar Agendamento</span>
+      <div class="spinner"></div>
+    </button>
+  </form>
+</section>
+
+    <section id="localizacao" class="section">
+      <h2 class="section__title">Onde Estamos</h2>
+      <div class="location-details">
+        <div class="location-info">
+          <h3>Nosso Endereço</h3>
+          <p>Av. Principal, 123 - Bairro Centro</p>
+          <p>João Pessoa - PB, 58000-000</p>
+          
+          <h3>Horário de Funcionamento</h3>
+          <p><strong>Terça a Sexta:</strong> 9h às 19h</p>
+          <p><strong>Sábado:</strong> 8h às 20h</p>
+          <p><strong>Domingo e Segunda:</strong> Fechado</p>
+          
+          <div class="links">
+            <a class="btn btn--link" href="https://instagram.com/seuinsta" target="_blank" rel="noopener noreferrer">Nosso Instagram</a>
+            <a class="btn btn--link" href="https://wa.me/5583SEUNUMERO?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida." target="_blank" rel="noopener noreferrer">Dúvidas no WhatsApp</a>
+          </div>
+        </div>
+        <div class="location-map">
+          <iframe 
+            src="http://googleusercontent.com/maps.google.com/4" 
+            width="100%" 
+            height="350" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2025 Barbearia Estilo - Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="booking-modal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="fecharModalAgendamento()">×</span>
+    <div id="modal-booking-flow">
+      <h2>Faça seu Agendamento</h2>
+      <p>Serviço: <strong id="modal-service-name"></strong></p>
+      
+      <div id="booking-steps">
+        <div id="step-barber">
+          <h4>1. Escolha o profissional</h4>
+          <div class="barber-selection">
+            <div class="barber-option" onclick="selecionarBarbeiro('Jonas')">
+              <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Barbeiro Jonas">
+              <span>Jonas</span>
+            </div>
+            <div class="barber-option" onclick="selecionarBarbeiro('Diego')">
+              <img src="https://images.pexels.com/photos/842980/pexels-photo-842980.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Barbeiro Diego">
+              <span>Diego</span>
+            </div>
+            <div class="barber-option" onclick="selecionarBarbeiro('Qualquer um')">
+              <div class="any-barber">💈</div>
+              <span>Qualquer um</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="step-datetime" style="display: none;">
+          <h4>2. Escolha a data e o horário</h4>
+          <input type="date" id="date-picker">
+          <div class="time-slots">
+            </div>
+        </div>
+
+        <div id="step-user-details" style="display: none;">
+          <h4>3. Seus dados</h4>
+          <form class="user-form">
+            <div class="form-group">
+              <input type="text" id="user-name" class="form-input" placeholder=" " required>
+              <label for="user-name" class="form-label">Nome completo</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="user-phone" class="form-input" placeholder=" " required>
+              <label for="user-phone" class="form-label">Telefone (WhatsApp)</label>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <button id="btn-main-action" class="btn btn--primary" disabled>
+        <span class="btn-text">Confirmar Horário</span>
+        <div class="spinner"></div>
+      </button>
+    </div>
+
+    <div id="booking-success" style="display: none;">
+        <div class="success-icon">✅</div>
+        <h2>Agendamento Confirmado!</h2>
+        <p>Anote o código do seu agendamento. Você precisará dele e do seu telefone para consultá-lo ou cancelá-lo.</p>
+        <div class="booking-code-wrapper">
+          <strong id="booking-code"></strong>
+        </div>
+        <p id="summary-text"></p>
+        <button class="btn btn--primary" onclick="fecharModalAgendamento()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

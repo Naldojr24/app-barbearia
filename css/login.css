@@ -1,0 +1,59 @@
+/* login.css */
+
+body {
+    /* Centraliza a caixa de login perfeitamente na tela */
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: var(--surface);
+    padding: 32px 28px;
+    border-radius: var(--radius);
+    border: 1px solid #2a2a2a;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.login-box h1 {
+    color: var(--accent);
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.login-box p {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+/* Os estilos para .form-group já estão no styles.css e serão aproveitados! */
+
+#btn-login {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* Mensagem de erro (inicialmente escondida) */
+.error-message {
+    color: #dc3545;
+    background-color: #dc354520;
+    border: 1px solid #dc354580;
+    border-radius: var(--radius);
+    padding: 10px;
+    font-size: 0.9rem;
+    margin-top: 16px;
+    display: none; /* Escondida por padrão */
+}
+
+.error-message.active {
+    display: block; /* Aparece quando a classe .active é adicionada pelo JS */
+}
